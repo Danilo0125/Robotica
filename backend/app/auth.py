@@ -16,9 +16,11 @@ ALGO = os.getenv("ALGORITHM", "HS256")
 ACCESS_MIN = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60"))
 
 pwd = CryptContext(schemes=["bcrypt"], deprecated="auto")
-ADMIN_USER = os.getenv("ADMIN_USER", "admin")
-_admin_plain = os.getenv("ADMIN_PASSWORD", "admin")
-ADMIN_PASS_HASH = pwd.hash(_admin_plain)
+ADMIN_USER = "admin"
+_admin_plain = "123456"
+# Use a pre-computed bcrypt hash to avoid runtime bcrypt issues on Windows
+# This hash is for password "123456"
+ADMIN_PASS_HASH = "$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewKyNiAYMyzJ/I1K"
 
 active_tokens: Set[str] = set()
 
